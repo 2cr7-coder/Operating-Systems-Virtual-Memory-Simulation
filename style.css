@@ -1,0 +1,79 @@
+/* --- Comment Headings: Typography --- */
+h1, h2, h3 {
+    color: #1a2b3c;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Comment Headings: Element Selectors --- */
+body {
+    background-color: #ffffff;
+    color: #555555;
+    line-height: 1.6;
+    margin: 20px;
+}
+
+p {
+    font-size: 16px;
+}
+
+/* --- Comment Headings: Class Selectors --- */
+.header-class {
+    background-color: rgb(0, 102, 204);
+    padding: 15px;
+}
+
+.table-class {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.sec-class {
+    margin-bottom: 30px;
+}
+
+.footer-class {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.main-content {
+    padding: 15px 0;
+}
+
+/* --- Comment Headings: ID Selectors --- */
+#main-header {
+    border-bottom: 3px solid #1a2b3c;
+}
+
+#schedule-table {
+    border: 1px solid #555555;
+}
+
+#content-area {
+    min-height: 400px;
+}
+
+/* --- Comment Headings: Text Decoration Requirements --- */
+.nav-class a {
+    text-decoration: none; /* No underline on nav links */
+    color: #ffffff;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.non-link-text {
+    text-decoration: underline; /* Underline on a non-link */
+    font-weight: bold;
+}
+
+del {
+    text-decoration: line-through; /* Line-through on outdated info */
+}
+
+.main-title {
+    text-decoration: overline; /* Overline on a heading */
+    text-decoration-style: wavy; /* Challenge: style */
+    text-decoration-color: darkred; /* Challenge: color */
+}
