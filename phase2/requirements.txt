@@ -1,0 +1,2 @@
+# runtime: none, the simulator is standard library only
+pytest>=7.0

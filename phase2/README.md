@@ -1,0 +1,113 @@
+# Virtual Memory Simulation (CET212 - Operating Systems, phase 2)
+
+A virtual memory simulator: virtual-to-physical address translation with a
+multi-level page table and a TLB, five page-replacement policies behind one
+interface, five access patterns, and an EMAT model. Phase 1 (FIFO / LRU /
+Optimal over page numbers) is kept unchanged in `legacy/phase1/` and is checked
+by a parity command.
+
+## Team
+
+| name | ID | part |
+| --- | --- | --- |
+| Ahmed Nader Ahmed | 250103993 | LRU, translation, engine, tests, integration |
+| Mohamed Amr Abdeltawab | 250103899 | core concepts, FIFO, page table |
+| Ahmed Mohamed Refaat | 230103897 | Optimal, patterns, testing |
+
+Course: Operating Systems - Supervisor / TA: Eng. Ahmed Youssef
+El Sewedy University of Technology, Faculty of Engineering Technology
+
+## Structure
+
+```
+main.py                 command line interface, plus `main.py gui`
+vm/gui.py               the browser GUI: a stdlib HTTP server over the same engine
+vm/address.py           address splitting, level splits, physical address
+vm/memory.py            frames, dirty bit, reference bit, counters
+vm/pagetable.py         multi-level page tables with memory accounting
+vm/tlb.py               TLB with LRU replacement and invalidation
+vm/policies.py          FIFO, LRU, Optimal, Clock, LFU behind one interface
+vm/engine.py            the simulator: one access, end to end
+vm/traces.py            five access patterns, pages and offsets
+vm/emat.py              effective memory access time
+tools/make_charts.py    regenerates the deck's charts and prints their data
+charts/                 the generated charts (levels, tlb, fault)
+docs/shots/             the GUI screenshots used in the deck
+legacy/phase1/          the phase 1 submission, unchanged
+docs/DESIGN.md          design, measurements and limits
+docs/QA.md              prepared answers for the discussion
+tests/                  166 tests
+```
+
+## How to run
+
+Run every command from this folder (it is `phase2/` in the repository).
+
+```
+python3 main.py compare --accesses 500 --working-set 50 --frames 10 --seed 42
+python3 main.py parity
+python3 main.py translate --address 0x1A3C --levels 2 --level-bits 4+4
+python3 main.py sweep --vary levels --values 1,2,3,4 --tlb-size 8
+python3 main.py sweep --vary tlb-size --values 1,2,4,8,16,32 --levels 2
+python3 main.py patterns --accesses 800 --working-set 60 --frames 10
+python3 main.py simulate --tlb-size 8 --levels 2 --level-bits 4+4 --trace-steps 4
+python3 main.py simulate --tlb-size 8 --levels 2 --level-bits 4+4 --emat
+python3 tools/make_charts.py all
+python3 main.py gui
+python3 -m pytest
+```
+
+## The GUI
+
+`python3 main.py gui` starts a local web server on `127.0.0.1:8000` and opens it
+in the browser. Seven panels: address translation, the five policies, the five
+access patterns, the level and TLB sweeps, the step-by-step trace with the frame
+table, the EMAT, and the phase 1 parity check. Each one takes the same
+parameters as its command and calls the same `vm` modules, so a number on the
+screen and a number in the terminal come from one code path - the GUI holds no
+logic of its own.
+
+It is standard library only (`http.server`), so it needs nothing installed
+beyond Python: no tkinter, no framework, no build step. `--port` moves it,
+`--no-browser` keeps the browser closed, and `--host 0.0.0.0` exposes it to the
+network if you want to open it from another machine. Panels are linkable:
+`http://127.0.0.1:8000/?panel=simulate&steps=4` opens the trace panel with four
+steps already set.
+
+Python 3.8 or newer. The simulator is standard library only; the tests need
+`pytest`, and regenerating the deck's charts needs `matplotlib` (the chart
+command prints the same numbers without it).
+
+## Results
+
+Five policies, one trace: 500 accesses, 50 pages, 10 frames, seed 42.
+
+| policy | faults | fault rate | hit rate |
+| --- | ---: | ---: | ---: |
+| FIFO | 275 | 55.00% | 45.00% |
+| LRU | 247 | 49.40% | 50.60% |
+| Optimal | 152 | 30.40% | 69.60% |
+| Clock | 252 | 50.40% | 49.60% |
+| LFU | 209 | 41.80% | 58.20% |
+
+The same memory, a different access pattern (800 accesses, 60 pages, 10
+frames): the locality pattern faults on 15.00% of accesses with LRU, the
+sequential pattern on 100.00%. The pattern is worth more than the policy.
+
+Page-table memory for the same address space: 2048 bytes with one level, 640
+with two, 608 with three - and exactly the same number of faults in all three.
+
+## Parity with phase 1
+
+The phase 1 files are still at the repository root, untouched. `legacy/phase1/`
+holds the same files so the parity command can import them as a package; the two
+copies are identical and the duplication is deliberate.
+
+`legacy/phase1/` holds the phase 1 files exactly as submitted. `main.py parity`
+runs them and the phase 2 engine on the same trace:
+
+| policy | phase 1 | phase 2 |
+| --- | --- | --- |
+| FIFO | 225 hits (45.00%) | 225 hits (45.00%) |
+| LRU | 253 hits (50.60%) | 253 hits (50.60%) |
+| Optimal | 348 hits (69.60%) | 348 hits (69.60%) |
