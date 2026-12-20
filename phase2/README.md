@@ -33,7 +33,7 @@ vm/emat.py              effective memory access time
 tools/make_charts.py    regenerates the deck's charts and prints their data
 charts/                 the generated charts (levels, tlb, fault)
 docs/shots/             the GUI screenshots used in the deck
-legacy/phase1/          the phase 1 submission, unchanged
+legacy/phase1/          the phase 1 files (engine, tests, web demo), unchanged
 docs/DESIGN.md          design, measurements and limits
 docs/QA.md              prepared answers for the discussion
 tests/                  166 tests
@@ -100,10 +100,13 @@ with two, 608 with three - and exactly the same number of faults in all three.
 ## Parity with phase 1
 
 The phase 1 files are still at the repository root, untouched. `legacy/phase1/`
-holds the same files so the parity command can import them as a package; the two
-copies are identical and the duplication is deliberate.
+holds a copy of them (the Python engine and its tests, plus the phase 1 web demo:
+index.html, style.css, about.html and the two images) so the parity command can
+import them as a package; the two copies of every file are identical and the
+duplication is deliberate.
 
-`legacy/phase1/` holds the phase 1 files exactly as submitted. `main.py parity`
+`legacy/phase1/` holds the phase 1 files exactly as submitted, including their own
+tests and the phase 1 web demo. `main.py parity`
 runs them and the phase 2 engine on the same trace:
 
 | policy | phase 1 | phase 2 |
