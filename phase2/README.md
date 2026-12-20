@@ -8,11 +8,11 @@ by a parity command.
 
 ## Team
 
-| name | ID | part |
-| --- | --- | --- |
-| Ahmed Nader Ahmed | 250103993 | LRU, translation, engine, tests, integration |
-| Mohamed Amr Abdeltawab | 250103899 | core concepts, FIFO, page table |
-| Ahmed Mohamed Refaat | 230103897 | Optimal, patterns, testing |
+| name | part |
+| --- | --- |
+| Ahmed Nader Ahmed | LRU, translation, engine, tests, integration |
+| Mohamed Amr Abdeltawab | core concepts, FIFO, page table |
+| Ahmed Mohamed Refaat | Optimal, patterns, testing |
 
 Course: Operating Systems - Supervisor / TA: Eng. Ahmed Youssef
 El Sewedy University of Technology, Faculty of Engineering Technology

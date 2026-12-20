@@ -13,7 +13,7 @@ tests/                  166 اختبار
 docs/DESIGN.md          التصميم والأرقام والحدود
 docs/QA.md              إجابات الأسئلة المتوقعة في المناقشة
 docs/shots/             صور الواجهة اللي في سلايد الـ GUI
-docs/CET212_Phase2_Presentation.pptx   العرض بعد تصحيح ملاحظات التقرير
+العرض (CET212_Phase2_Presentation.pptx) بيتبعت لوحده مع الـZIP، ومش مرفوع على الريبو
 requirements.txt        مفيش مكتبات مطلوبة للتشغيل، pytest للاختبارات، وmatplotlib للرسوم بس
 ```
 
