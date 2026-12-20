@@ -102,8 +102,9 @@ with two, 608 with three - and exactly the same number of faults in all three.
 The phase 1 files are still at the repository root, untouched. `legacy/phase1/`
 holds a copy of them (the Python engine and its tests, plus the phase 1 web demo:
 index.html, style.css, about.html and the two images) so the parity command can
-import them as a package; the two copies of every file are identical and the
-duplication is deliberate.
+import them as a package. Every phase 1 file is byte-identical to its copy at the
+root; the duplication is deliberate. (`legacy/phase1/README.md` is a short note
+about the folder, not a copy of the root README.)
 
 `legacy/phase1/` holds the phase 1 files exactly as submitted, including their own
 tests and the phase 1 web demo. `main.py parity`
