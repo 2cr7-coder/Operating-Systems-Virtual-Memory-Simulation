@@ -224,9 +224,9 @@ three orders of magnitude. `python3 main.py simulate --tlb-size 8 --levels 2
 
 ## 8. Parity with phase 1
 
-`legacy/phase1/` holds the phase 1 files exactly as submitted, including their
-own tests and the phase 1 web demo (index.html, style.css, about.html, images). `main.py parity` imports them, runs them on the phase 1 trace
-(`n_unique=50, length=500, seed=42`), runs the phase 2 engine on the same page
+`legacy/phase1/` holds the earlier engine and its own tests, unchanged.
+`main.py parity` imports them, runs them on the earlier trace
+(`n_unique=50, length=500, seed=42`), runs the current engine on the same page
 sequence, and compares hit counts:
 
 | policy | phase 1 hits | phase 2 hits | match |
