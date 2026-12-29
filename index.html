@@ -1,103 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Ahmed's Portfolio - Home</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Memory Simulator: address translation, TLB, page replacement</title>
+<style>
+  :root { --bg:#0b1220; --panel:#111a2b; --ink:#e8eef7; --dim:#93a4bf; --accent:#22d3ee; --line:#1f2b42; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px; }
+  h1 { font-size: 34px; line-height:1.2; margin:0 0 12px; letter-spacing:-0.02em; }
+  .lede { font-size:18px; color:var(--dim); max-width: 62ch; margin:0; }
+  h2 { font-size:20px; margin:44px 0 14px; letter-spacing:-0.01em; }
+  p { max-width: 68ch; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; }
+  figure { margin:22px 0 0; }
+  figcaption { color:var(--dim); font-size:14px; margin-top:8px; }
+  table { border-collapse: collapse; width:100%; margin-top:10px; font-size:15px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
+        padding:16px; overflow-x:auto; font-size:14px; }
+  code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card b { display:block; font-size:22px; color:var(--accent); font-variant-numeric: tabular-nums; }
+  .card span { color:var(--dim); font-size:14px; }
+  footer { margin-top:56px; padding-top:22px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 27px; } }
+</style>
 </head>
 <body>
+<div class="wrap">
 
-    <header class="header-class" id="main-header">
-        <nav class="nav-class" id="main-nav">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="https://github.com" target="_blank">External Link</a>
-            <a href="mailto:ahmed@example.com">Email Us</a>
-        </nav>
-    </header>
+<header>
+  <h1>Virtual Memory Simulator</h1>
+  <p class="lede">Address translation through a multi-level page table and a TLB, five page-replacement
+  policies behind one interface, five access patterns, and an effective-memory-access-time model,
+  in Python, standard library only, checked by 166 tests.</p>
+</header>
 
-    <main class="main-content" id="content-area">
-        
-        <section class="sec-class" id="sec-1">
-            <h1 class="main-title">Welcome to Web Programming</h1>
-            <h2>Cybersecurity & Development</h2>
-            <p>This is the first paragraph introducing my background in cybersecurity engineering.</p>
-            <p>We learn how to build secure web applications following strict clean code standards.</p>
-            <p>Every single request and response is carefully monitored and validated.</p>
-            <p>Precision is key when dealing with production-ready systems and backend APIs.</p>
-            <p>Continuous learning helps us stay ahead of vulnerabilities and threats.</p>
-            <img src="me.jpg" alt="Profile picture of Ahmed">
-            <a href="https://github.com" target="_blank">
-                <img src="github-logo.png" alt="GitHub Logo Link">
-            </a>
-            <br>
-            <hr>
-        </section>
+<p>I built this to see what an address actually costs. A hit rate tells you which page got thrown out;
+it does not tell you how many memory reads one access turned into, or what an extra level of page table
+buys and what it charges. Every number below comes from one code path, so the screen and the terminal
+can never disagree.</p>
 
-        <section class="sec-class" id="sec-2">
-            <h2>Core Technologies</h2>
-            <h3>Frontend & Backend</h3>
-            <ul>
-                <li>HTML5 Semantics
-                    <ul>
-                        <li>Structure</li>
-                        <li>Accessibility</li>
-                    </ul>
-                </li>
-                <li>CSS Styling</li>
-            </ul>
-            <ol>
-                <li>Step One: Planning</li>
-                <li>Step Two: Coding</li>
-                <li>Step Three: Deployment</li>
-            </ol>
-            <dl>
-                <dt><abbr title="HyperText Markup Language">HTML</abbr></dt>
-                <dd>The standard language for creating web pages.</dd>
-            </dl>
-        </section>
+<figure>
+  <img src="docs/shots/simulate.png" alt="The trace panel: each access, its page, whether the TLB hit, and the resulting frame">
+  <figcaption>The trace panel: one access at a time. Address, page, TLB result, fault or hit, frame.</figcaption>
+</figure>
 
-        <section class="sec-class" id="sec-3">
-            <h2>Schedule & Code References</h2>
-            <p>Important note regarding <strong>security</strong> and <em>performance</em>.</p>
-            <p>Current score: <mark>95%</mark> | Version 1.<sup>5</sup><sub>beta</sub></p>
-            <blockquote cite="https://developer.mozilla.org">
-                "Clean code reads like well-written prose."
-            </blockquote>
-            <p>Snippet: <code>console.log('Secure Connection Established');</code></p>
-            
-            <table class="table-class" id="schedule-table">
-                <caption>Weekly Timetable</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Day</th>
-                        <th scope="col">Session</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td rowspan="2">Sunday</td>
-                        <td>Lecture</td>
-                    </tr>
-                    <tr>
-                        <td>Lab</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="2">Total: 2 Sessions</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </section>
+<h2>Five policies, one trace</h2>
+<p>500 accesses, 50 pages, 10 frames, seed 42.</p>
+<table>
+  <thead><tr><th>Policy</th><th class="num">Faults</th><th class="num">Fault rate</th><th class="num">Hit rate</th></tr></thead>
+  <tbody>
+    <tr><td>FIFO</td><td class="num">275</td><td class="num">55.00%</td><td class="num">45.00%</td></tr>
+    <tr><td>LRU</td><td class="num">247</td><td class="num">49.40%</td><td class="num">50.60%</td></tr>
+    <tr><td>Optimal (Belady)</td><td class="num">152</td><td class="num">30.40%</td><td class="num">69.60%</td></tr>
+    <tr><td>Clock</td><td class="num">252</td><td class="num">50.40%</td><td class="num">49.60%</td></tr>
+    <tr><td>LFU</td><td class="num">209</td><td class="num">41.80%</td><td class="num">58.20%</td></tr>
+  </tbody>
+</table>
 
-    </main>
+<div class="cards">
+  <div class="card"><b>15.00%</b><span>LRU fault rate on the locality pattern</span></div>
+  <div class="card"><b>100.00%</b><span>LRU fault rate on the sequential pattern</span></div>
+  <div class="card"><b>640 B</b><span>page table with two levels, against 2048 B with one</span></div>
+  <div class="card"><b>166</b><span>tests</span></div>
+</div>
 
-    <footer class="footer-class" id="main-footer">
-        <p>Contact: <a href="mailto:ahmed@example.com">ahmed@example.com</a></p>
-        <p><del>Outdated protocol v1.0</del></p>
-        <p class="non-link-text">Underlined non-link text requirement.</p>
-    </footer>
+<figure>
+  <img src="docs/shots/compare.png" alt="Translation and policy comparison panel">
+  <figcaption>The same engine behind the command line and the browser: translation and the policy comparison.</figcaption>
+</figure>
 
+<h2>Run it</h2>
+<pre><code>git clone https://github.com/2cr7-coder/Operating-Systems-Virtual-Memory-Simulation.git
+cd Operating-Systems-Virtual-Memory-Simulation
+python3 main.py gui                      # the browser GUI on 127.0.0.1:8000
+python3 main.py compare --accesses 500 --working-set 50 --frames 10 --seed 42
+python3 main.py parity                   # the earlier cache-only version, re-run and matched
+python3 -m pytest                        # 166 tests</code></pre>
+<p>Python 3.8 or newer; the simulator needs nothing installed.</p>
+
+<h2>What is in it</h2>
+<ul>
+  <li><b>Translation</b>: 16-bit address, 256-byte page, 1 to 4 page-table levels, offset passed through.</li>
+  <li><b>Page tables</b>: multi-level, with the memory cost of each level counted in bytes.</li>
+  <li><b>TLB</b>: LRU replacement, invalidation, hit and miss accounting feeding the EMAT model.</li>
+  <li><b>Policies</b>: FIFO, LRU, Optimal, Clock, LFU behind one interface.</li>
+  <li><b>Patterns</b>: locality, sequential, looping, random, mixed, over pages and offsets.</li>
+  <li><b>Parity</b>: the earlier cache-only engine runs again and must reproduce every number.</li>
+</ul>
+
+<footer>
+  Source, design notes and screenshots: <a href="https://github.com/2cr7-coder/Operating-Systems-Virtual-Memory-Simulation">github.com/2cr7-coder/Operating-Systems-Virtual-Memory-Simulation</a> · MIT
+</footer>
+
+</div>
 </body>
 </html>
