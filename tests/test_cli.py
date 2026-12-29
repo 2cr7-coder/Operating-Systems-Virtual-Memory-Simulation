@@ -12,7 +12,7 @@ def test_compare_prints_every_policy(capsys):
 
 def test_parity_prints_a_match(capsys):
     assert main.main(["parity"]) == 0
-    assert "every phase 1 number is reproduced" in capsys.readouterr().out
+    assert "every earlier number is reproduced" in capsys.readouterr().out
 
 
 def test_translate_prints_the_physical_address(capsys):

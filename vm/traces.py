@@ -87,6 +87,6 @@ def make_trace(pattern="zipf", seed=42, working_set=50, accesses=500, frames=10,
 
 
 def make_page_trace(pattern="zipf", seed=42, working_set=50, accesses=500, frames=10):
-    """Return only the page numbers (what the phase 1 code works on)."""
+    """Return only the page numbers (what the earlier cache-only code works on)."""
     return pattern_pages(pattern, seed=seed, working_set=working_set,
                          accesses=accesses, frames=frames)

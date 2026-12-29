@@ -145,10 +145,10 @@ def test_emat_separates_the_fault_cost_from_the_memory_cost():
 
 
 # ---------------------------------------------------------------- parity
-def test_parity_reproduces_every_phase_one_number():
+def test_parity_reproduces_every_earlier_number():
     data = gui.parity({})
     assert data["all_match"] is True
-    hits = {row["policy"]: row["phase1"].split(" ")[0] for row in data["rows"]}
+    hits = {row["policy"]: row["earlier"].split(" ")[0] for row in data["rows"]}
     assert hits == {"FIFO": "225", "LRU": "253", "Optimal": "348"}
 
 

@@ -355,9 +355,9 @@ def emat(params):
 
 
 def parity(params):
-    """Phase 1 numbers against the phase 2 engine."""
-    from legacy.phase1 import fifo_cache, lru_cache, optimal_cache
-    from legacy.phase1 import traces as phase1_traces
+    """The earlier version's numbers against this engine."""
+    from legacy.cache_only import fifo_cache, lru_cache, optimal_cache
+    from legacy.cache_only import traces as earlier_traces
 
     accesses = _int(params, "accesses", 500, 1, 5000)
     working_set = _int(params, "working_set", 50, 1, 256)
@@ -365,13 +365,13 @@ def parity(params):
     seed = _int(params, "seed", 42, 0, 10 ** 6)
     tlb_size = _int(params, "tlb", 8, 1, 256)
 
-    pages = phase1_traces.make_trace(n_unique=working_set, length=accesses, seed=seed)
+    pages = earlier_traces.make_trace(n_unique=working_set, length=accesses, seed=seed)
     trace = [page * PAGE_SIZE for page in pages]
     config = AddressConfig()
 
     legacy = {
         "FIFO": fifo_cache.simulate_fifo(pages, frames),
-        "LRU": phase1_traces.simulate(lru_cache.LRUCache, pages, frames),
+        "LRU": earlier_traces.simulate(lru_cache.LRUCache, pages, frames),
         "Optimal": optimal_cache.simulate_optimal(pages, frames),
     }
     rows = []
@@ -383,8 +383,8 @@ def parity(params):
         all_match = all_match and match
         rows.append({
             "policy": policy,
-            "phase1": f"{legacy_hits} ({_rate(rate)}%)",
-            "phase2": f"{sim.stats.hits} ({_rate(sim.stats.hit_rate)}%)",
+            "earlier": f"{legacy_hits} ({_rate(rate)}%)",
+            "current": f"{sim.stats.hits} ({_rate(sim.stats.hit_rate)}%)",
             "match": match,
         })
     return {
@@ -409,7 +409,7 @@ PANELS = {
 class GuiHandler(BaseHTTPRequestHandler):
     """Serves the page and the JSON behind it."""
 
-    server_version = "CET212VirtualMemory/2.0"
+    server_version = "VirtualMemorySimulator/2.0"
 
     def log_message(self, fmt, *args):  # keep the console quiet
         pass
@@ -479,7 +479,7 @@ PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محاكي الذاكرة الافتراضية — CET212</title>
+<title>محاكي الذاكرة الافتراضية</title>
 <style>
   :root {
     --bg: #081424; --panel: #0a1628; --card: #13233f; --card2: #1b2f52;
@@ -577,7 +577,7 @@ PAGE = r"""<!doctype html>
 <header>
   <span class="dot"></span>
   <h1>محاكي الذاكرة الافتراضية</h1>
-  <span class="sub">CET212 · Operating Systems · Phase 2</span>
+  <span class="sub">ترجمة العنوان · TLB · سياسات الاستبدال</span>
 </header>
 
 <nav id="tabs">
@@ -811,8 +811,8 @@ const render = {
     <div class="note">${esc(d.note)}</div>`;
   },
   parity(d) {
-    return table([{label: "السياسة"}, {label: "phase 1", num: 1}, {label: "phase 2", num: 1}, {label: "match", num: 1}],
-      d.rows.map(r => [esc(r.policy), iso(r.phase1), iso(r.phase2), r.match ? `<span class="ok">yes</span>` : `<span class="no">NO</span>`]))
+    return table([{label: "السياسة"}, {label: "النسخة الأولى", num: 1}, {label: "هذا المحرك", num: 1}, {label: "match", num: 1}],
+      d.rows.map(r => [esc(r.policy), iso(r.earlier), iso(r.current), r.match ? `<span class="ok">yes</span>` : `<span class="no">NO</span>`]))
       + `<div class="note">${d.all_match ? "كل رقم من أرقام المرحلة الأولى اتطلع زي ما هو" : "فيه اختلاف — المرحلة الأولى اتغيرت"}</div>`;
   },
 };

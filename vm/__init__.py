@@ -1,4 +1,4 @@
-"""Virtual memory simulation engine (CET212 phase 2)."""
+"""Virtual memory simulation engine."""
 
 from .address import AddressConfig, level_bits_for, parse_level_bits
 from .pagetable import PageTable

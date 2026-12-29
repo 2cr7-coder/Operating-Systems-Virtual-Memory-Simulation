@@ -114,14 +114,14 @@ tools/make_charts.py    regenerates the charts and prints their data
 charts/                 the generated charts
 docs/DESIGN.md          the design, the measurements and the limits
 docs/shots/             GUI screenshots
-legacy/phase1/          the earlier cache-only version, unchanged
+legacy/cache_only/      the earlier cache-only version, unchanged
 ```
 
 ## The earlier version, and parity
 
 Before the full simulator there was a smaller one: three page-replacement algorithms (FIFO,
 LRU, Optimal) over a Zipfian trace of bare page numbers. It could not say what a page was,
-where it lived, or what an address cost. It is kept unchanged in `legacy/phase1/`, and
+where it lived, or what an address cost. It is kept unchanged in `legacy/cache_only/`, and
 `python3 main.py parity` runs it against the new engine on the same trace:
 
 | policy | earlier version | this engine |

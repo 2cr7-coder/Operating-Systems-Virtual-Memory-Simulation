@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""CET212 Operating Systems - virtual memory simulation (phase 2).
+"""Virtual memory simulator: address translation through multi-level page tables,
+a TLB, five replacement policies, five access patterns and an EMAT model.
 
 Commands
-    parity      phase 1 numbers against the phase 2 engine
+    parity      the earlier version's numbers against this engine
     translate   one virtual address, end to end
     sweep       one parameter at a time (levels, tlb-size)
     compare     the five replacement policies on one trace
@@ -66,29 +67,29 @@ def table(headers, rows, aligns=None):
 
 # ---------------------------------------------------------------- commands
 def cmd_parity(args):
-    """Phase 1 numbers have to survive the rewrite."""
-    from legacy.phase1 import fifo_cache, lru_cache, optimal_cache
-    from legacy.phase1 import traces as phase1_traces
+    """The earlier version's numbers have to survive the rewrite."""
+    from legacy.cache_only import fifo_cache, lru_cache, optimal_cache
+    from legacy.cache_only import traces as earlier_traces
 
-    pages = phase1_traces.make_trace(
+    pages = earlier_traces.make_trace(
         n_unique=args.working_set, length=args.accesses, seed=args.seed
     )
     trace = [page * PAGE_SIZE for page in pages]
     config = AddressConfig()
 
-    phase1 = {
+    earlier = {
         "FIFO": fifo_cache.simulate_fifo(pages, args.frames),
-        "LRU": phase1_traces.simulate(lru_cache.LRUCache, pages, args.frames),
+        "LRU": earlier_traces.simulate(lru_cache.LRUCache, pages, args.frames),
         "Optimal": optimal_cache.simulate_optimal(pages, args.frames),
     }
 
-    print("Parity check: legacy phase 1 against the phase 2 engine")
+    print("Parity check: the earlier cache-only version against this engine")
     print(f"trace  length={args.accesses}  working-set={args.working_set}  "
           f"frames={args.frames}  seed={args.seed}")
     print()
     rows = []
     all_match = True
-    for policy, legacy_rate in phase1.items():
+    for policy, legacy_rate in earlier.items():
         sim = run_policy(trace, config, args.frames, policy, args.tlb_size)
         legacy_hits = round(legacy_rate * len(pages))
         match = legacy_hits == sim.stats.hits
@@ -99,10 +100,10 @@ def cmd_parity(args):
             f"{sim.stats.hits} ({hr(sim.stats.hit_rate)})",
             "yes" if match else "NO",
         ])
-    table(["policy", "phase 1 hits", "phase 2 hits", "match"], rows)
+    table(["policy", "earlier hits", "this engine", "match"], rows)
     print()
-    print("parity: " + ("every phase 1 number is reproduced" if all_match
-                        else "MISMATCH - phase 1 behaviour changed"))
+    print("parity: " + ("every earlier number is reproduced" if all_match
+                        else "MISMATCH - the earlier numbers changed"))
     return 0 if all_match else 1
 
 
@@ -335,7 +336,7 @@ def build_parser():
         p.add_argument("--tlb-size", type=int, default=8)
         p.add_argument("--policy", default="lru")
 
-    p = sub.add_parser("parity", help="phase 1 numbers against the phase 2 engine")
+    p = sub.add_parser("parity", help="the earlier version's numbers against this engine")
     common(p)
     p.set_defaults(func=cmd_parity)
 

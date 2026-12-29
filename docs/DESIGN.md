@@ -1,11 +1,12 @@
 # Design
 
-Phase 1 answered one question: which page does the cache throw out? It worked on
-page numbers, so it could not say what a page was, where it lived, or what an
-address cost. Phase 2 builds the system those numbers were standing in for:
-addresses, page tables, a TLB, five policies, and a cost model. Phase 1 is not
-replaced, it is the bottom layer: its files are kept untouched in
-`legacy/phase1/` and `main.py parity` proves the new engine reproduces them.
+The earlier version answered one question: which page does the cache throw out?
+It worked on page numbers, so it could not say what a page was, where it lived,
+or what an address cost. This engine builds the system those numbers were
+standing in for: addresses, page tables, a TLB, five policies, and a cost model.
+The earlier version is not replaced, it is the bottom layer: its files are kept
+untouched in `legacy/cache_only/` and `main.py parity` proves this engine
+reproduces them.
 
 ## 1. Address model
 
@@ -222,14 +223,14 @@ The TLB shrinks the part that does not matter. The faults decide the total, by
 three orders of magnitude. `python3 main.py simulate --tlb-size 8 --levels 2
 --level-bits 4+4 --emat` prints both lines separately.
 
-## 8. Parity with phase 1
+## 8. Parity with the earlier version
 
-`legacy/phase1/` holds the earlier engine and its own tests, unchanged.
+`legacy/cache_only/` holds the earlier engine and its own tests, unchanged.
 `main.py parity` imports them, runs them on the earlier trace
 (`n_unique=50, length=500, seed=42`), runs the current engine on the same page
 sequence, and compares hit counts:
 
-| policy | phase 1 hits | phase 2 hits | match |
+| policy | earlier hits | this engine | match |
 | --- | ---: | ---: | --- |
 | FIFO | 225 (45.00%) | 225 (45.00%) | yes |
 | LRU | 253 (50.60%) | 253 (50.60%) | yes |
@@ -252,11 +253,11 @@ numbers is a rewrite that changed the old behaviour.
 | `test_engine.py` | 19 | translation, faults, stale TLB, page table vs frames, fault counts |
 | `test_emat.py` | 7 | each term of the formula, the documented numbers |
 | `test_traces.py` | 13 | reproducibility, documented first pages and offsets, patterns |
-| `test_parity.py` | 6 | phase 1 files unchanged and reproduced |
+| `test_parity.py` | 6 | the earlier files unchanged and reproduced |
 | `test_cli.py` | 4 | the commands run and print what the deck says |
 | `test_gui.py` | 24 | the panels return the command line's numbers, the HTTP layer answers, a bad parameter is a 400 |
 
-The phase 1 tests asserted that a hit rate was between 0 and 1, which is true of
+The earlier tests asserted that a hit rate was between 0 and 1, which is true of
 a broken simulator as well. These assert behaviour: a specific victim, a specific
 fault count, a specific byte count, a translation that must not be trusted after
 an eviction.
