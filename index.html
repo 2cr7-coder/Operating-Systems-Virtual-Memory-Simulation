@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Memory Simulator — address translation, TLB, page replacement</title>
+<title>Virtual Memory Simulator: address translation, TLB, page replacement</title>
 <style>
   :root { --bg:#0b1220; --panel:#111a2b; --ink:#e8eef7; --dim:#93a4bf; --accent:#22d3ee; --line:#1f2b42; }
   * { box-sizing: border-box; }
@@ -42,7 +42,7 @@
 <header>
   <h1>Virtual Memory Simulator</h1>
   <p class="lede">Address translation through a multi-level page table and a TLB, five page-replacement
-  policies behind one interface, five access patterns, and an effective-memory-access-time model —
+  policies behind one interface, five access patterns, and an effective-memory-access-time model,
   in Python, standard library only, checked by 166 tests.</p>
 </header>
 
@@ -53,7 +53,7 @@ can never disagree.</p>
 
 <figure>
   <img src="docs/shots/simulate.png" alt="The trace panel: each access, its page, whether the TLB hit, and the resulting frame">
-  <figcaption>The trace panel: one access at a time — address, page, TLB result, fault or hit, frame.</figcaption>
+  <figcaption>The trace panel: one access at a time. Address, page, TLB result, fault or hit, frame.</figcaption>
 </figure>
 
 <h2>Five policies, one trace</h2>
@@ -92,12 +92,12 @@ python3 -m pytest                        # 166 tests</code></pre>
 
 <h2>What is in it</h2>
 <ul>
-  <li><b>Translation</b> — 16-bit address, 256-byte page, 1 to 4 page-table levels, offset passed through.</li>
-  <li><b>Page tables</b> — multi-level, with the memory cost of each level counted in bytes.</li>
-  <li><b>TLB</b> — LRU replacement, invalidation, hit and miss accounting feeding the EMAT model.</li>
-  <li><b>Policies</b> — FIFO, LRU, Optimal, Clock, LFU behind one interface.</li>
-  <li><b>Patterns</b> — locality, sequential, looping, random, mixed, over pages and offsets.</li>
-  <li><b>Parity</b> — the earlier cache-only engine runs again and must reproduce every number.</li>
+  <li><b>Translation</b>: 16-bit address, 256-byte page, 1 to 4 page-table levels, offset passed through.</li>
+  <li><b>Page tables</b>: multi-level, with the memory cost of each level counted in bytes.</li>
+  <li><b>TLB</b>: LRU replacement, invalidation, hit and miss accounting feeding the EMAT model.</li>
+  <li><b>Policies</b>: FIFO, LRU, Optimal, Clock, LFU behind one interface.</li>
+  <li><b>Patterns</b>: locality, sequential, looping, random, mixed, over pages and offsets.</li>
+  <li><b>Parity</b>: the earlier cache-only engine runs again and must reproduce every number.</li>
 </ul>
 
 <footer>

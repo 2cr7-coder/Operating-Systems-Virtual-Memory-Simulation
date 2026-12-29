@@ -23,7 +23,7 @@ can never disagree.
 - **A TLB.** LRU replacement, per-entry validity, and invalidation on replacement, with hit
   and miss accounting feeding the EMAT model.
 - **Five policies** behind one interface: FIFO, LRU, Optimal (Belady), Clock and LFU.
-- **Five access patterns** — locality, sequential, looping, random, and a mixed one — over
+- **Five access patterns**: locality, sequential, looping, random, and a mixed one, over
   pages and offsets rather than bare page numbers.
 - **EMAT**, computed from the measured TLB hit rate and the page-table depth.
 - **A parity command** that re-runs the earlier cache-only version and proves the new engine
@@ -31,7 +31,7 @@ can never disagree.
 
 ## Results
 
-Five policies over one trace — 500 accesses, 50 pages, 10 frames, seed 42:
+Five policies over one trace: 500 accesses, 50 pages, 10 frames, seed 42.
 
 | policy | faults | fault rate | hit rate |
 | --- | ---: | ---: | ---: |
@@ -41,7 +41,7 @@ Five policies over one trace — 500 accesses, 50 pages, 10 frames, seed 42:
 | Clock | 252 | 50.40% | 49.60% |
 | LFU | 209 | 41.80% | 58.20% |
 
-The same memory under a different access pattern — 800 accesses, 60 pages, 10 frames:
+The same memory under a different access pattern, 800 accesses, 60 pages, 10 frames:
 
 | pattern | faults with LRU |
 | --- | ---: |
@@ -51,7 +51,7 @@ The same memory under a different access pattern — 800 accesses, 60 pages, 10 
 The pattern is worth more than the policy.
 
 Page-table memory for the same address space: 2048 bytes with one level, 640 with two, 608
-with three — and exactly the same number of faults in all three.
+with three, and exactly the same number of faults in all three.
 
 ## The GUI
 
